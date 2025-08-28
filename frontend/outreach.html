@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Manager - TalentFlex Pipeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .nav-buttons {
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #5a67d8;
+        }
+
+        .filters {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .filter-group {
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .outreach-list {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .outreach-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .outreach-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .outreach-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .job-info {
+            flex: 1;
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .company-name {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .match-score {
+            background: #48bb78;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .recruiter-section {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .recruiter-name {
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        .recruiter-email {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .content-section {
+            margin-top: 20px;
+        }
+
+        .content-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            background: #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content-display {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .status-pending { background: #fbbf24; color: white; }
+        .status-sent { background: #3b82f6; color: white; }
+        .status-responded { background: #10b981; color: white; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📧 Outreach Manager</h1>
+            <p class="subtitle">View and manage your AI-generated outreach emails</p>
+            
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">🚀 Run Pipeline</a>
+                <a href="profile.html" class="nav-btn">👤 Manage Profiles</a>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="profileSelect">Select Profile: </label>
+                <select id="profileSelect">
+                    <option value="">Loading profiles...</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="statusFilter">Status: </label>
+                <select id="statusFilter">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="sent">Sent</option>
+                    <option value="responded">Responded</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="loadOutreach()">🔄 Refresh</button>
+        </div>
+
+        <div class="outreach-list" id="outreachList">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 20px;">Loading outreach records...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3002';
+        let currentProfile = null;
+        let outreachData = [];
+
+        // Load profiles on page load
+        async function loadProfiles() {
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles`);
+                const data = await response.json();
+
+                const select = document.getElementById('profileSelect');
+                if (data.success && data.profiles.length > 0) {
+                    select.innerHTML = data.profiles.map(profile => 
+                        `<option value="${profile.id}">${profile.full_name || profile.email}</option>`
+                    ).join('');
+                    
+                    // Auto-select first profile and load data
+                    currentProfile = data.profiles[0].id;
+                    select.value = currentProfile;
+                    loadOutreach();
+                } else {
+                    select.innerHTML = '<option value="">No profiles found</option>';
+                }
+            } catch (error) {
+                console.error('Error loading profiles:', error);
+            }
+        }
+
+        // Load outreach records
+        async function loadOutreach() {
+            const profileId = document.getElementById('profileSelect').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            if (!profileId) {
+                document.getElementById('outreachList').innerHTML = 
+                    '<div class="empty-state">Please select a profile to view outreach records</div>';
+                return;
+            }
+
+            document.getElementById('outreachList').innerHTML = 
+                '<div class="loading"><div class="spinner"></div><p style="margin-top: 20px;">Loading...</p></div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/outreach/recent/${profileId}`);
+                const data = await response.json();
+
+                if (data.success && data.outreach.length > 0) {
+                    let filtered = data.outreach;
+                    if (statusFilter !== 'all') {
+                        filtered = filtered.filter(item => item.status === statusFilter);
+                    }
+
+                    if (filtered.length === 0) {
+                        document.getElementById('outreachList').innerHTML = 
+                            '<div class="empty-state">No outreach records found for the selected filter</div>';
+                        return;
+                    }
+
+                    displayOutreach(filtered);
+                } else {
+                    document.getElementById('outreachList').innerHTML = 
+                        '<div class="empty-state">No outreach records found. Run the pipeline to generate some!</div>';
+                }
+            } catch (error) {
+                console.error('Error loading outreach:', error);
+                document.getElementById('outreachList').innerHTML = 
+                    '<div class="empty-state">Error loading outreach records</div>';
+            }
+        }
+
+        // Display outreach records
+        function displayOutreach(records) {
+            const html = records.map(record => {
+                const statusClass = `status-${record.status || 'pending'}`;
+                const hasContent = record.cover_letter || record.outreach_message;
+                
+                return `
+                    <div class="outreach-item">
+                        <div class="outreach-header">
+                            <div class="job-info">
+                                <div class="job-title">${record.job_title}</div>
+                                <div class="company-name">${record.employer_name}</div>
+                            </div>
+                            <div>
+                                ${record.match_score ? `<span class="match-score">${record.match_score}% Match</span>` : ''}
+                                <span class="status-badge ${statusClass}">${record.status || 'pending'}</span>
+                            </div>
+                        </div>
+
+                        <div class="recruiter-section">
+                            <div class="recruiter-name">👤 ${record.recruiter_name} - ${record.recruiter_position}</div>
+                            <div>📧 <a href="mailto:${record.recruiter_email}" class="recruiter-email">${record.recruiter_email}</a></div>
+                            ${record.confidence_score ? `<div style="margin-top: 5px; color: #718096;">Confidence: ${record.confidence_score}%</div>` : ''}
+                        </div>
+
+                        ${hasContent ? `
+                        <div class="content-section">
+                            <div class="content-tabs">
+                                <button class="tab-btn active" onclick="showContent('${record.id}', 'email')">📧 Outreach Email</button>
+                                <button class="tab-btn" onclick="showContent('${record.id}', 'cover')">📄 Cover Letter</button>
+                            </div>
+                            <div class="content-display" id="content-${record.id}">
+                                ${record.outreach_message || record.message_sent || 'No outreach email generated yet'}
+                            </div>
+                        </div>
+                        ` : '<div style="padding: 15px; background: #fff5f5; border-radius: 8px; margin-top: 15px;">⚠️ Content not generated yet. Run the pipeline with content generation enabled.</div>'}
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="copyToClipboard('${record.id}')">📋 Copy Email</button>
+                            <button class="btn btn-secondary" onclick="openInGmail('${record.recruiter_email}', '${record.job_title}', '${record.id}')">✉️ Open in Gmail</button>
+                            ${record.status === 'pending' ? 
+                                `<button class="btn btn-success" onclick="markAsSent('${record.id}')">✅ Mark as Sent</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('outreachList').innerHTML = html;
+            
+            // Store data for later use
+            outreachData = records;
+        }
+
+        // Show different content tabs
+        function showContent(recordId, type) {
+            const record = outreachData.find(r => r.id === recordId);
+            if (!record) return;
+
+            const contentDiv = document.getElementById(`content-${recordId}`);
+            const tabs = contentDiv.parentElement.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (type === 'email') {
+                contentDiv.textContent = record.outreach_message || record.message_sent || 'No outreach email generated';
+            } else {
+                contentDiv.textContent = record.cover_letter || 'No cover letter generated';
+            }
+        }
+
+        // Copy content to clipboard
+        function copyToClipboard(recordId) {
+            const record = outreachData.find(r => r.id === recordId);
+            if (!record) return;
+
+            const text = record.outreach_message || record.message_sent || '';
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Email copied to clipboard!');
+            });
+        }
+
+        // Open in Gmail
+        function openInGmail(email, jobTitle, recordId) {
+            const record = outreachData.find(r => r.id === recordId);
+            if (!record) return;
+
+            const subject = encodeURIComponent(`Application for ${jobTitle} position`);
+            const body = encodeURIComponent(record.outreach_message || record.message_sent || '');
+            
+            window.open(`https://mail.google.com/mail/?view=cm&to=${email}&su=${subject}&body=${body}`, '_blank');
+        }
+
+        // Mark as sent
+        async function markAsSent(recordId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/outreach/${recordId}/status`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status: 'sent' })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert('Marked as sent!');
+                    loadOutreach(); // Reload the list
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Failed to update status');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('profileSelect').addEventListener('change', loadOutreach);
+        document.getElementById('statusFilter').addEventListener('change', loadOutreach);
+
+        // Initialize
+        loadProfiles();
+    </script>
+</body>
+</html>

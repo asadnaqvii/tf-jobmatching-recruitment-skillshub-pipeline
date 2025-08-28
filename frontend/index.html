@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentFlex - Complete Pipeline Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #42a5f5 0%, #478ed1 100%);
+            margin-left: 10px;
+        }
+
+        .status {
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .status.success {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+
+        .status.error {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+
+        .status.info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+
+        .results {
+            display: none;
+        }
+
+        .job-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .job-company {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .match-score {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .recruiter-info {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .recruiter-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .recruiter-email {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: -1;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .step.active .step-circle {
+            background: #667eea;
+        }
+
+        .step.completed .step-circle {
+            background: #4caf50;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 TalentFlex Pipeline Tester</h1>
+            <p class="subtitle">Real Jobs → Real Recruiters → Real Outreach</p>
+        </header>
+
+        <div class="card">
+            <h2 class="section-title">🔍 Test the Complete Pipeline</h2>
+            
+            <div class="step-indicator">
+                <div class="step" id="step1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Setup</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Search Jobs</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Find Recruiters</div>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Generate Content</div>
+                </div>
+                <div class="step" id="step5">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Ready to Send</div>
+                </div>
+            </div>
+
+            <div class="nav-buttons" style="margin-bottom: 20px;">
+                <a href="profile.html" class="nav-btn">👤 Manage Profiles</a>
+                <a href="outreach.html" class="nav-btn">📧 View Outreach Emails</a>
+            </div>
+
+            <form id="pipelineForm">
+                <div class="form-group">
+                    <label for="userId">Select Profile</label>
+                    <select id="userId">
+                        <option value="">Loading profiles...</option>
+                    </select>
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        No profile? <a href="profile.html" style="color: #667eea;">Create one here</a>
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="searchQuery">Job Search Query</label>
+                    <input type="text" id="searchQuery" value="Software Engineer" placeholder="e.g., Software Engineer, Data Scientist">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" value="San Francisco" placeholder="e.g., San Francisco, Remote">
+                </div>
+
+                <div class="form-group">
+                    <label for="maxJobs">Max Jobs to Process</label>
+                    <select id="maxJobs">
+                        <option value="1">1 (Minimal API usage)</option>
+                        <option value="3" selected>3 (Balanced)</option>
+                        <option value="5">5 (More results)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="minMatchScore">Minimum Match Score (%)</label>
+                    <input type="number" id="minMatchScore" value="30" min="0" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="findRecruiters" checked> Find Real Recruiters (Uses Hunter.io)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="generateContent" checked> Generate Cover Letters & Emails (Uses GPT-4)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn" id="runPipeline">
+                    🚀 Run Complete Pipeline
+                </button>
+                <button type="button" class="btn btn-secondary" id="testConnection">
+                    🔌 Test Connection Only
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 20px;">Running pipeline... This may take 30-60 seconds</p>
+                <p style="color: #666; margin-top: 10px;" id="loadingStatus">Initializing...</p>
+            </div>
+
+            <div id="statusMessage"></div>
+        </div>
+
+        <div class="card results" id="results">
+            <h2 class="section-title">📊 Pipeline Results</h2>
+            
+            <div class="stats-grid" id="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="jobsSearched">0</div>
+                    <div class="stat-label">Jobs Found</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="jobsMatched">0</div>
+                    <div class="stat-label">Jobs Matched</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="recruitersFound">0</div>
+                    <div class="stat-label">Recruiters Found</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="outreachReady">0</div>
+                    <div class="stat-label">Ready to Send</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 20px;">📋 Detailed Results</h3>
+            <div id="detailedResults"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3002';
+
+        // Load profiles on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProfiles();
+        });
+
+        // Load profiles into select dropdown
+        async function loadProfiles() {
+            const select = document.getElementById('userId');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles`);
+                const data = await response.json();
+
+                if (data.success && data.profiles.length > 0) {
+                    select.innerHTML = '<option value="">Select a profile...</option>';
+                    
+                    data.profiles.forEach(profile => {
+                        const option = document.createElement('option');
+                        option.value = profile.id;
+                        option.textContent = `${profile.full_name || 'Unnamed'} - ${profile.email} (${profile.skills?.length || 0} skills, ${profile.experience_years || 0} years exp)`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    select.innerHTML = '<option value="">No profiles found - Create one first</option>';
+                }
+            } catch (error) {
+                console.error('Error loading profiles:', error);
+                select.innerHTML = '<option value="">Error loading profiles</option>';
+            }
+        }
+
+        // Test connection
+        document.getElementById('testConnection').addEventListener('click', async () => {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.className = 'status info';
+            statusDiv.innerHTML = '🔍 Testing connection to backend and database...';
+            statusDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/pipeline/test-connection`);
+                const data = await response.json();
+
+                if (data.success) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ <strong>Connection Successful!</strong><br>
+                        Database: Connected<br>
+                        Tables Found: ${data.tables.join(', ')}<br>
+                        Users in DB: ${data.userCount}
+                    `;
+                } else {
+                    throw new Error(data.error || 'Connection failed');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `❌ <strong>Connection Failed</strong><br>${error.message}`;
+            }
+        });
+
+        // Run complete pipeline
+        document.getElementById('pipelineForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const statusDiv = document.getElementById('statusMessage');
+            const loadingDiv = document.getElementById('loading');
+            const resultsDiv = document.getElementById('results');
+            const loadingStatus = document.getElementById('loadingStatus');
+
+            // Reset UI
+            statusDiv.style.display = 'none';
+            resultsDiv.style.display = 'none';
+            loadingDiv.style.display = 'block';
+            
+            // Reset steps
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+
+            // Get form data
+            const formData = {
+                userId: document.getElementById('userId').value,
+                searchQuery: document.getElementById('searchQuery').value,
+                location: document.getElementById('location').value,
+                maxJobs: parseInt(document.getElementById('maxJobs').value),
+                minMatchScore: parseInt(document.getElementById('minMatchScore').value),
+                findRecruiters: document.getElementById('findRecruiters').checked,
+                generateContent: document.getElementById('generateContent').checked
+            };
+
+            // Update status steps
+            const updateStep = (stepNum, status) => {
+                const step = document.getElementById(`step${stepNum}`);
+                if (status === 'active') {
+                    step.classList.add('active');
+                } else if (status === 'completed') {
+                    step.classList.remove('active');
+                    step.classList.add('completed');
+                }
+            };
+
+            try {
+                // Step 1: Setup
+                updateStep(1, 'active');
+                loadingStatus.textContent = 'Connecting to services...';
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                updateStep(1, 'completed');
+
+                // Step 2: Search Jobs
+                updateStep(2, 'active');
+                loadingStatus.textContent = 'Searching for jobs...';
+
+                const response = await fetch(`${API_BASE}/api/pipeline/execute`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error || 'Pipeline execution failed');
+                }
+
+                // Update all steps as completed
+                updateStep(2, 'completed');
+                updateStep(3, formData.findRecruiters ? 'completed' : 'active');
+                updateStep(4, formData.generateContent ? 'completed' : 'active');
+                updateStep(5, 'completed');
+
+                // Hide loading, show results
+                loadingDiv.style.display = 'none';
+                resultsDiv.style.display = 'block';
+
+                // Update statistics
+                document.getElementById('jobsSearched').textContent = data.jobsSearched || 0;
+                document.getElementById('jobsMatched').textContent = data.jobsMatched || 0;
+                document.getElementById('recruitersFound').textContent = data.recruitersFound || 0;
+                document.getElementById('outreachReady').textContent = data.outreachPrepared || 0;
+
+                // Display detailed results
+                const detailedDiv = document.getElementById('detailedResults');
+                detailedDiv.innerHTML = '';
+
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach((item, index) => {
+                        const jobCard = document.createElement('div');
+                        jobCard.className = 'job-card';
+                        
+                        let recruiterHTML = '';
+                        if (item.recruiter) {
+                            recruiterHTML = `
+                                <div class="recruiter-info">
+                                    <strong>🎯 Real Recruiter Found!</strong><br>
+                                    <span class="recruiter-name">${item.recruiter.name}</span> - ${item.recruiter.position}<br>
+                                    Email: <a href="mailto:${item.recruiter.email}" class="recruiter-email">${item.recruiter.email}</a><br>
+                                    Confidence: ${item.recruiter.confidence}%
+                                    ${item.recruiter.linkedin ? `<br>LinkedIn: <a href="${item.recruiter.linkedin}" target="_blank">View Profile</a>` : ''}
+                                </div>
+                            `;
+                        }
+
+                        jobCard.innerHTML = `
+                            <div class="job-title">${index + 1}. ${item.job.title}</div>
+                            <div class="job-company">${item.job.company} - ${item.job.location}</div>
+                            <span class="match-score">${item.job.matchScore}% Match</span>
+                            ${recruiterHTML}
+                            <div style="margin-top: 10px;">
+                                ${item.content.coverLetterGenerated ? '✅ Cover Letter Generated' : ''}
+                                ${item.content.outreachEmailGenerated ? '✅ Outreach Email Ready' : ''}
+                            </div>
+                            ${item.job.applyLink ? `<a href="${item.job.applyLink}" target="_blank" style="color: #667eea; margin-top: 10px; display: inline-block;">View Job →</a>` : ''}
+                        `;
+                        
+                        detailedDiv.appendChild(jobCard);
+                    });
+
+                    // Success message
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ <strong>Pipeline Executed Successfully!</strong><br>
+                        Found ${data.recruitersFound} real recruiters at matched companies.<br>
+                        ${data.outreachPrepared} personalized outreach messages ready to send.<br>
+                        API Calls Used: ${data.apiCallsUsed || 'N/A'}<br><br>
+                        <a href="outreach.html" style="color: #667eea; font-weight: bold;">📧 View and Send Outreach Emails →</a>
+                    `;
+                    statusDiv.style.display = 'block';
+                } else {
+                    statusDiv.className = 'status info';
+                    statusDiv.innerHTML = '⚠️ No matching jobs found. Try adjusting your search criteria.';
+                    statusDiv.style.display = 'block';
+                }
+
+            } catch (error) {
+                loadingDiv.style.display = 'none';
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `❌ <strong>Pipeline Error</strong><br>${error.message}`;
+                statusDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

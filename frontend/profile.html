@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentFlex - Profile Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 0 10px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #42a5f5 0%, #478ed1 100%);
+            margin-left: 10px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        }
+
+        .status {
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .status.success {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+
+        .status.error {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+
+        .status.info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-tag button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill-tag button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .skill-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .skill-input-group input {
+            flex: 1;
+        }
+
+        .profile-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .profile-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .profile-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👤 Profile Manager</h1>
+            <p class="subtitle">Create or update your profile for job matching</p>
+        </header>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">🚀 Pipeline Tester</a>
+            <a href="profile.html" class="nav-btn">👤 Profile Manager</a>
+        </div>
+
+        <!-- Existing Profiles -->
+        <div class="card">
+            <h2 class="section-title">📋 Existing Profiles</h2>
+            <div class="loading" id="profilesLoading">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px;">Loading profiles...</p>
+            </div>
+            <div class="profile-list" id="profilesList"></div>
+        </div>
+
+        <!-- Create/Edit Profile -->
+        <div class="card">
+            <h2 class="section-title">✏️ Create/Edit Profile</h2>
+            
+            <form id="profileForm">
+                <input type="hidden" id="profileId" value="">
+                
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="John Smith">
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="targetRoles">Target Roles</label>
+                        <input type="text" id="targetRoles" placeholder="Software Engineer, Full Stack Developer">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experienceYears">Years of Experience</label>
+                        <input type="number" id="experienceYears" min="0" max="50" value="0">
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="preferredLocation">Preferred Location</label>
+                        <input type="text" id="preferredLocation" placeholder="San Francisco, CA">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="remotePreference">
+                            <input type="checkbox" id="remotePreference" style="width: auto; margin-right: 10px;">
+                            Open to Remote Work
+                        </label>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="salaryMin">Minimum Salary ($)</label>
+                        <input type="number" id="salaryMin" min="0" placeholder="70000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="salaryMax">Maximum Salary ($)</label>
+                        <input type="number" id="salaryMax" min="0" placeholder="120000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Skills</label>
+                    <div class="skill-input-group">
+                        <input type="text" id="skillInput" placeholder="Type a skill and click Add">
+                        <button type="button" class="btn" onclick="addSkill()">Add Skill</button>
+                    </div>
+                    <div class="skills-container" id="skillsContainer"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="resumeText">Resume/Bio (Brief Description)</label>
+                    <textarea id="resumeText" placeholder="Brief summary of your experience and qualifications..."></textarea>
+                </div>
+
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="linkedinUrl">LinkedIn URL</label>
+                        <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="githubUrl">GitHub URL</label>
+                        <input type="url" id="githubUrl" placeholder="https://github.com/yourusername">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolioUrl">Portfolio URL</label>
+                    <input type="url" id="portfolioUrl" placeholder="https://yourportfolio.com">
+                </div>
+
+                <button type="submit" class="btn" id="saveBtn">
+                    💾 Save Profile
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                    🆕 New Profile
+                </button>
+            </form>
+
+            <div id="statusMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3002';
+        let currentSkills = [];
+
+        // Load profiles on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProfiles();
+        });
+
+        // Load existing profiles
+        async function loadProfiles() {
+            const loadingDiv = document.getElementById('profilesLoading');
+            const listDiv = document.getElementById('profilesList');
+            
+            loadingDiv.style.display = 'block';
+            listDiv.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles`);
+                const data = await response.json();
+
+                loadingDiv.style.display = 'none';
+
+                if (data.success && data.profiles.length > 0) {
+                    data.profiles.forEach(profile => {
+                        const profileDiv = document.createElement('div');
+                        profileDiv.className = 'profile-item';
+                        
+                        profileDiv.innerHTML = `
+                            <div class="profile-info">
+                                <div class="profile-name">${profile.full_name || 'Unnamed'}</div>
+                                <div class="profile-email">${profile.email}</div>
+                                <div class="profile-meta">
+                                    <span>💼 ${profile.experience_years || 0} years</span>
+                                    <span>🎯 ${profile.skills?.length || 0} skills</span>
+                                    <span>📍 ${profile.preferred_location || 'Not specified'}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="loadProfile('${profile.id}')">
+                                    Edit
+                                </button>
+                            </div>
+                        `;
+                        
+                        listDiv.appendChild(profileDiv);
+                    });
+                } else {
+                    listDiv.innerHTML = '<p style="text-align: center; color: #666;">No profiles found. Create your first profile below!</p>';
+                }
+
+            } catch (error) {
+                loadingDiv.style.display = 'none';
+                listDiv.innerHTML = `<p style="color: red;">Error loading profiles: ${error.message}</p>`;
+            }
+        }
+
+        // Load a specific profile for editing
+        async function loadProfile(profileId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles/${profileId}`);
+                const data = await response.json();
+
+                if (data.success && data.profile) {
+                    const profile = data.profile;
+                    
+                    document.getElementById('profileId').value = profile.id;
+                    document.getElementById('email').value = profile.email || '';
+                    document.getElementById('fullName').value = profile.full_name || '';
+                    // Convert target_roles array to comma-separated string
+                    const targetRolesStr = Array.isArray(profile.target_roles) 
+                        ? profile.target_roles.join(', ') 
+                        : profile.target_roles || '';
+                    document.getElementById('targetRoles').value = targetRolesStr;
+                    document.getElementById('experienceYears').value = profile.experience_years || 0;
+                    document.getElementById('preferredLocation').value = profile.preferred_location || '';
+                    document.getElementById('remotePreference').checked = profile.remote_preference || false;
+                    document.getElementById('salaryMin').value = profile.salary_min || '';
+                    document.getElementById('salaryMax').value = profile.salary_max || '';
+                    document.getElementById('resumeText').value = profile.resume_text || '';
+                    document.getElementById('linkedinUrl').value = profile.linkedin_url || '';
+                    document.getElementById('githubUrl').value = profile.github_url || '';
+                    document.getElementById('portfolioUrl').value = profile.portfolio_url || '';
+                    
+                    // Load skills
+                    currentSkills = profile.skills || [];
+                    renderSkills();
+                    
+                    // Scroll to form
+                    document.getElementById('profileForm').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Show success message
+                    showStatus('Profile loaded for editing', 'info');
+                }
+            } catch (error) {
+                showStatus(`Error loading profile: ${error.message}`, 'error');
+            }
+        }
+
+        // Save profile
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = '⏳ Saving...';
+
+            // Convert target_roles to array
+            const targetRolesInput = document.getElementById('targetRoles').value;
+            const targetRolesArray = targetRolesInput
+                .split(',')
+                .map(role => role.trim())
+                .filter(role => role.length > 0);
+            
+            const profileData = {
+                id: document.getElementById('profileId').value || undefined,
+                email: document.getElementById('email').value,
+                full_name: document.getElementById('fullName').value,
+                target_roles: targetRolesArray,
+                experience_years: parseInt(document.getElementById('experienceYears').value) || 0,
+                preferred_location: document.getElementById('preferredLocation').value,
+                remote_preference: document.getElementById('remotePreference').checked,
+                salary_min: parseInt(document.getElementById('salaryMin').value) || null,
+                salary_max: parseInt(document.getElementById('salaryMax').value) || null,
+                skills: currentSkills,
+                resume_text: document.getElementById('resumeText').value,
+                linkedin_url: document.getElementById('linkedinUrl').value,
+                github_url: document.getElementById('githubUrl').value,
+                portfolio_url: document.getElementById('portfolioUrl').value
+            };
+
+            try {
+                const url = profileData.id 
+                    ? `${API_BASE}/api/profiles/${profileData.id}`
+                    : `${API_BASE}/api/profiles`;
+                
+                const method = profileData.id ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(profileData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showStatus('✅ Profile saved successfully!', 'success');
+                    loadProfiles(); // Reload the list
+                    if (!profileData.id && data.profile) {
+                        document.getElementById('profileId').value = data.profile.id;
+                    }
+                } else {
+                    throw new Error(data.error || 'Failed to save profile');
+                }
+
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = '💾 Save Profile';
+            }
+        });
+
+        // Skills management
+        function addSkill() {
+            const input = document.getElementById('skillInput');
+            const skill = input.value.trim();
+            
+            if (skill && !currentSkills.includes(skill)) {
+                currentSkills.push(skill);
+                renderSkills();
+                input.value = '';
+            }
+        }
+
+        function removeSkill(skill) {
+            currentSkills = currentSkills.filter(s => s !== skill);
+            renderSkills();
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = '';
+            
+            currentSkills.forEach(skill => {
+                const tag = document.createElement('div');
+                tag.className = 'skill-tag';
+                tag.innerHTML = `
+                    ${skill}
+                    <button onclick="removeSkill('${skill}')" title="Remove">×</button>
+                `;
+                container.appendChild(tag);
+            });
+        }
+
+        // Clear form
+        function clearForm() {
+            document.getElementById('profileForm').reset();
+            document.getElementById('profileId').value = '';
+            currentSkills = [];
+            renderSkills();
+            showStatus('Form cleared. Ready to create new profile.', 'info');
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Allow Enter key to add skill
+        document.getElementById('skillInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+    </script>
+</body>
+</html>
